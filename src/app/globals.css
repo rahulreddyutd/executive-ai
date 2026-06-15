@@ -4,47 +4,97 @@
 @tailwind utilities;
 
 :root {
-  --bg-primary: #0a0f1e;
-  --bg-surface: #0f1729;
-  --bg-card: #141e35;
-  --bg-card-hover: #192540;
-  --border: #1e2d4a;
-  --border-bright: #2a3f66;
-  --text-primary: #e8edf5;
-  --text-secondary: #8899b4;
-  --text-muted: #4a5a78;
-  --accent-blue: #3b82f6;
-  --accent-green: #10b981;
-  --accent-amber: #f59e0b;
-  --accent-red: #ef4444;
-  --accent-purple: #8b5cf6;
-  --accent-cyan: #06b6d4;
+  /* Dark warm slate — distinct from RegulatedAI's cold navy */
+  --bg-primary:  #0c0c0f;
+  --bg-surface:  #111115;
+  --bg-card:     #18181e;
+  --bg-card-hover: #1e1e26;
+  --border:      #26262f;
+  --border-bright: #35353f;
+
+  /* Text */
+  --text-primary:   #f0ede8;
+  --text-secondary: #9b9690;
+  --text-muted:     #525050;
+
+  /* Brand accent — amber/gold instead of blue */
+  --accent:        #d4a547;
+  --accent-dim:    #a07c30;
+  --accent-glow:   rgba(212,165,71,0.12);
+
+  /* Semantic colors */
+  --green:   #4ade80;
+  --red:     #f87171;
+  --amber:   #fbbf24;
+  --blue:    #60a5fa;
+  --purple:  #a78bfa;
+  --muted-green: rgba(74,222,128,0.15);
+  --muted-red:   rgba(248,113,113,0.15);
+  --muted-amber: rgba(251,191,36,0.15);
+  --muted-blue:  rgba(96,165,250,0.15);
 }
 
 * { box-sizing: border-box; }
-body { background: var(--bg-primary); color: var(--text-primary); font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
-::-webkit-scrollbar { width: 6px; }
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 5px; }
 ::-webkit-scrollbar-track { background: var(--bg-primary); }
 ::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 3px; }
 
-@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes fadeIn   { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes shimmer  { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes pulse-dot { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
 
-.fade-in { animation: fadeIn 0.35s ease forwards; }
-.shimmer { background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-card-hover) 50%, var(--bg-card) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; }
-.card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; }
+.fade-in { animation: fadeIn 0.3s ease forwards; }
+
+.shimmer {
+  background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-card-hover) 50%, var(--bg-card) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Cards — warm dark with subtle warm border */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: border-color 0.15s;
+}
+.card:hover { border-color: var(--border-bright); }
+
+/* Accent card — gold tint */
+.card-accent {
+  background: var(--bg-card);
+  border: 1px solid var(--accent-dim);
+  border-radius: 10px;
+}
+
 .mono { font-family: 'JetBrains Mono', monospace; }
 
-.risk-low { background: rgba(16,185,129,0.15); color: #10b981; border: 1px solid rgba(16,185,129,0.3); }
-.risk-medium { background: rgba(245,158,11,0.15); color: #f59e0b; border: 1px solid rgba(245,158,11,0.3); }
-.risk-high { background: rgba(239,68,68,0.15); color: #ef4444; border: 1px solid rgba(239,68,68,0.3); }
-.risk-critical { background: rgba(239,68,68,0.25); color: #fca5a5; border: 1px solid rgba(239,68,68,0.5); }
-.sentiment-positive { background: rgba(16,185,129,0.12); color: #10b981; border: 1px solid rgba(16,185,129,0.25); }
-.sentiment-neutral { background: rgba(59,130,246,0.12); color: #3b82f6; border: 1px solid rgba(59,130,246,0.25); }
-.sentiment-concerned { background: rgba(245,158,11,0.12); color: #f59e0b; border: 1px solid rgba(245,158,11,0.25); }
-.sentiment-negative { background: rgba(239,68,68,0.12); color: #ef4444; border: 1px solid rgba(239,68,68,0.25); }
-.status-open { background: rgba(245,158,11,0.12); color: #f59e0b; border: 1px solid rgba(245,158,11,0.25); }
-.status-decided { background: rgba(16,185,129,0.12); color: #10b981; border: 1px solid rgba(16,185,129,0.25); }
-.status-pending { background: rgba(59,130,246,0.12); color: #3b82f6; border: 1px solid rgba(59,130,246,0.25); }
-.status-escalated { background: rgba(239,68,68,0.12); color: #ef4444; border: 1px solid rgba(239,68,68,0.25); }
+/* Risk badges — warm palette */
+.risk-low      { background: rgba(74,222,128,0.12);  color: #4ade80; border: 1px solid rgba(74,222,128,0.25); }
+.risk-medium   { background: rgba(251,191,36,0.12);  color: #fbbf24; border: 1px solid rgba(251,191,36,0.25); }
+.risk-high     { background: rgba(248,113,113,0.12); color: #f87171; border: 1px solid rgba(248,113,113,0.25); }
+.risk-critical { background: rgba(248,113,113,0.2);  color: #fca5a5; border: 1px solid rgba(248,113,113,0.4); }
+
+/* Sentiment */
+.sentiment-positive  { background: rgba(74,222,128,0.1);  color: #4ade80; border: 1px solid rgba(74,222,128,0.2); }
+.sentiment-neutral   { background: rgba(96,165,250,0.1);   color: #60a5fa; border: 1px solid rgba(96,165,250,0.2); }
+.sentiment-concerned { background: rgba(251,191,36,0.1);   color: #fbbf24; border: 1px solid rgba(251,191,36,0.2); }
+.sentiment-negative  { background: rgba(248,113,113,0.1);  color: #f87171; border: 1px solid rgba(248,113,113,0.2); }
+
+/* Decision status */
+.status-open      { background: rgba(251,191,36,0.1);   color: #fbbf24; border: 1px solid rgba(251,191,36,0.2); }
+.status-decided   { background: rgba(74,222,128,0.1);   color: #4ade80; border: 1px solid rgba(74,222,128,0.2); }
+.status-pending   { background: rgba(96,165,250,0.1);   color: #60a5fa; border: 1px solid rgba(96,165,250,0.2); }
+.status-escalated { background: rgba(248,113,113,0.1);  color: #f87171; border: 1px solid rgba(248,113,113,0.2); }
+
+/* Gold glow for hero elements */
+.glow-gold  { box-shadow: 0 0 28px rgba(212,165,71,0.15); }
+.glow-green { box-shadow: 0 0 20px rgba(74,222,128,0.12); }

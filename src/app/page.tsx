@@ -118,7 +118,7 @@ function EmptyState({ onPreset }: { onPreset: (p: Preset) => void }) {
     <div className="fade-in">
       <div className="text-center py-10 px-4 space-y-4">
         <div className="w-16 h-16 rounded-2xl mx-auto flex items-center justify-center"
-          style={{ background: "rgba(59,130,246,0.1)", border: "1px solid rgba(59,130,246,0.2)" }}>
+          style={{ background: "var(--accent-glow)", border: "1px solid var(--accent-dim)" }}>
           <Brain size={28} style={{ color: "var(--accent-blue)" }} />
         </div>
         <div>
@@ -167,7 +167,7 @@ function EmptyState({ onPreset }: { onPreset: (p: Preset) => void }) {
 // ─── Confidence meter ─────────────────────────────────────────────────────────
 
 function ConfidenceMeter({ value }: { value: number }) {
-  const color = value >= 80 ? "var(--accent-green)" : value >= 60 ? "var(--accent-amber)" : "var(--accent-red)";
+  const color = value >= 80 ? "var(--green)" : value >= 60 ? "var(--amber)" : "var(--red)";
   const label = value >= 80 ? "On Track" : value >= 60 ? "At Risk" : "Off Track";
   return (
     <div className="flex items-center gap-3">
@@ -201,10 +201,10 @@ function BriefingDashboard({ result }: { result: AnalysisResult }) {
       {/* ROI bar */}
       <div className="grid grid-cols-4 gap-2">
         {[
-          { label: "Hours Saved", value: `${briefing.hoursSaved}h`, icon: <Clock size={14} />, color: "var(--accent-green)" },
-          { label: "Meetings Processed", value: briefing.meetingsSummarized, icon: <Brain size={14} />, color: "var(--accent-blue)" },
-          { label: "Decisions Tracked", value: briefing.decisionsTracked, icon: <CheckSquare size={14} />, color: "var(--accent-amber)" },
-          { label: "Follow-ups", value: briefing.followUpsAutomated, icon: <ChevronRight size={14} />, color: "var(--accent-purple)" },
+          { label: "Hours Saved", value: `${briefing.hoursSaved}h`, icon: <Clock size={14} />, color: "var(--green)" },
+          { label: "Meetings Processed", value: briefing.meetingsSummarized, icon: <Brain size={14} />, color: "var(--accent)" },
+          { label: "Decisions Tracked", value: briefing.decisionsTracked, icon: <CheckSquare size={14} />, color: "var(--amber)" },
+          { label: "Follow-ups", value: briefing.followUpsAutomated, icon: <ChevronRight size={14} />, color: "var(--purple)" },
         ].map(({ label, value, icon, color }) => (
           <div key={label} className="card p-3 text-center">
             <div className="flex justify-center mb-1" style={{ color }}>{icon}</div>
@@ -229,9 +229,9 @@ function BriefingDashboard({ result }: { result: AnalysisResult }) {
       {activeTab === "briefing" && (
         <div className="space-y-4 fade-in">
           {/* Key Insight — hero card */}
-          <div className="p-5 rounded-xl" style={{ background: "rgba(59,130,246,0.06)", border: "1px solid rgba(59,130,246,0.2)" }}>
+          <div className="p-5 rounded-xl" style={{ background: "var(--accent-glow)", border: "1px solid var(--accent-dim)" }}>
             <div className="flex items-center gap-2 mb-2">
-              <Target size={15} style={{ color: "var(--accent-blue)" }} />
+              <Target size={15} style={{ color: "var(--accent)" }} />
               <span className="text-xs font-bold uppercase tracking-wider" style={{ color: "var(--accent-blue)" }}>Key Insight — What You Most Need to Know</span>
             </div>
             <p className="text-sm leading-relaxed font-medium" style={{ color: "var(--text-primary)" }}>{briefing.keyInsight}</p>
@@ -263,7 +263,7 @@ function BriefingDashboard({ result }: { result: AnalysisResult }) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="card p-4">
               <div className="flex items-center gap-2 mb-3">
-                <AlertTriangle size={14} style={{ color: "var(--accent-red)" }} />
+                <AlertTriangle size={14} style={{ color: "var(--red)" }} />
                 <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--text-secondary)" }}>Top Risks</span>
               </div>
               <div className="space-y-2">
@@ -281,7 +281,7 @@ function BriefingDashboard({ result }: { result: AnalysisResult }) {
 
             <div className="card p-4">
               <div className="flex items-center gap-2 mb-3">
-                <CheckSquare size={14} style={{ color: "var(--accent-amber)" }} />
+                <CheckSquare size={14} style={{ color: "var(--amber)" }} />
                 <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--text-secondary)" }}>P1 Decisions Needed</span>
               </div>
               <div className="space-y-2">
@@ -484,23 +484,23 @@ export default function App() {
       <nav style={{ background: "var(--bg-surface)", borderBottom: "1px solid var(--border)" }}>
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: "var(--accent-blue)" }}>
+            <div className="w-7 h-7 rounded-lg flex items-center justify-center" style={{ background: "var(--accent)" }}>
               <Brain size={14} className="text-white" />
             </div>
             <span className="font-bold text-sm" style={{ color: "var(--text-primary)" }}>ExecutiveAI</span>
-            <span className="text-xs px-1.5 py-0.5 rounded mono" style={{ background: "rgba(59,130,246,0.1)", color: "var(--accent-blue)", border: "1px solid rgba(59,130,246,0.2)" }}>
+            <span className="text-xs px-1.5 py-0.5 rounded mono" style={{ background: "var(--accent-glow)", color: "var(--accent)", border: "1px solid var(--accent-dim)" }}>
               v1.0
             </span>
           </div>
           <div className="flex items-center gap-2">
             <button onClick={() => setAppMode("briefing")}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all"
-              style={{ background: appMode === "briefing" ? "rgba(59,130,246,0.15)" : "transparent", color: appMode === "briefing" ? "var(--accent-blue)" : "var(--text-secondary)" }}>
+              style={{ background: appMode === "briefing" ? "var(--accent-glow)" : "transparent", color: appMode === "briefing" ? "var(--accent)" : "var(--text-secondary)" }}>
               <Brain size={13} /> Brief Me
             </button>
             <button onClick={() => setAppMode("command")}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all"
-              style={{ background: appMode === "command" ? "rgba(139,92,246,0.15)" : "transparent", color: appMode === "command" ? "var(--accent-purple)" : "var(--text-secondary)" }}>
+              style={{ background: appMode === "command" ? "var(--accent-glow)" : "transparent", color: appMode === "command" ? "var(--accent)" : "var(--text-secondary)" }}>
               <Command size={13} /> Command Center
             </button>
             <span className="text-xs hidden sm:block ml-2" style={{ color: "var(--text-muted)" }}>|</span>
@@ -546,20 +546,22 @@ export default function App() {
           <div className="max-w-3xl mx-auto">
             <CommandCenter />
           </div>
+        ) : !hasStarted ? (
+          <div className="max-w-2xl mx-auto">
+            <EmptyState onPreset={handlePreset} />
+          </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-            {/* Left panel — input */}
+            {/* Left panel */}
             <div className="lg:col-span-2 space-y-4">
-            {/* Preset pills (compact after started) */}
-            {hasStarted && (
               <div className="space-y-1">
                 <p className="text-xs" style={{ color: "var(--text-muted)" }}>Scenarios:</p>
                 {PRESETS.map(p => (
                   <button key={p.id} onClick={() => { handlePreset(p); setResult(null); }}
                     className="w-full text-left px-3 py-2 rounded-lg text-xs transition-all flex items-center gap-2"
                     style={{
-                      background: activePreset?.id === p.id ? "rgba(59,130,246,0.1)" : "var(--bg-card)",
-                      border: `1px solid ${activePreset?.id === p.id ? "rgba(59,130,246,0.3)" : "var(--border)"}`,
+                      background: activePreset?.id === p.id ? "var(--accent-glow)" : "var(--bg-card)",
+                      border: `1px solid ${activePreset?.id === p.id ? "var(--accent-dim)" : "var(--border)"}`,
                       color: "var(--text-secondary)",
                     }}>
                     <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: p.tagColor }} />
@@ -571,32 +573,26 @@ export default function App() {
                   ← back
                 </button>
               </div>
-            )}
 
-            {/* Narrative callout */}
-            {activePreset && !result && !loading && (
-              <div className="p-3 rounded-xl flex items-start gap-2 fade-in"
-                style={{ background: "rgba(59,130,246,0.06)", border: "1px solid rgba(59,130,246,0.2)" }}>
-                <Info size={13} className="flex-shrink-0 mt-0.5" style={{ color: "var(--accent-blue)" }} />
-                <p className="text-xs leading-relaxed" style={{ color: "var(--text-secondary)" }}>{activePreset.narrative}</p>
-              </div>
-            )}
+              {activePreset && !result && !loading && (
+                <div className="p-3 rounded-xl flex items-start gap-2 fade-in"
+                  style={{ background: "var(--accent-glow)", border: "1px solid var(--accent-dim)" }}>
+                  <Info size={13} className="flex-shrink-0 mt-0.5" style={{ color: "var(--accent)" }} />
+                  <p className="text-xs leading-relaxed" style={{ color: "var(--text-secondary)" }}>{activePreset.narrative}</p>
+                </div>
+              )}
 
-            {/* Text input */}
-            {hasStarted && (
               <div className="card p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--text-secondary)" }}>
                     Meeting / Email Context
                   </label>
-                  <div className="flex gap-2">
-                    <button onClick={() => fileRef.current?.click()}
-                      className="flex items-center gap-1 text-xs px-2 py-1 rounded transition-all"
-                      style={{ background: "var(--bg-surface)", border: "1px solid var(--border)", color: "var(--text-secondary)" }}>
-                      <Upload size={11} /> Upload
-                    </button>
-                    <input ref={fileRef} type="file" accept=".txt,.md,.pdf" className="hidden" onChange={handleFile} />
-                  </div>
+                  <button onClick={() => fileRef.current?.click()}
+                    className="flex items-center gap-1 text-xs px-2 py-1 rounded transition-all"
+                    style={{ background: "var(--bg-surface)", border: "1px solid var(--border)", color: "var(--text-secondary)" }}>
+                    <Upload size={11} /> Upload
+                  </button>
+                  <input ref={fileRef} type="file" accept=".txt,.md,.pdf" className="hidden" onChange={handleFile} />
                 </div>
                 <textarea value={context} onChange={e => { setContext(e.target.value); setActivePreset(null); }}
                   rows={16} placeholder="Paste meeting transcripts, emails, or Slack threads..."
@@ -609,30 +605,28 @@ export default function App() {
                   <button onClick={handleAnalyze} disabled={loading || !context.trim()}
                     className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all"
                     style={{
-                      background: loading || !context.trim() ? "var(--bg-surface)" : "var(--accent-blue)",
+                      background: loading || !context.trim() ? "var(--bg-surface)" : "var(--accent)",
                       color: loading || !context.trim() ? "var(--text-muted)" : "white",
                     }}>
                     {loading ? <><span className="animate-spin">⟳</span> Analyzing...</> : <><Zap size={13} /> Brief Me</>}
                   </button>
                 </div>
               </div>
-            )}
-          </div>
+            </div>
 
-          {/* Right panel — output */}
-          <div className="lg:col-span-3">
-            {!hasStarted && <EmptyState onPreset={handlePreset} />}
-            {hasStarted && loading && <DashboardSkeleton />}
-            {hasStarted && !loading && result && <BriefingDashboard result={result} />}
-            {hasStarted && !loading && !result && (
-              <div className="card p-8 text-center space-y-2">
-                <Brain size={28} className="mx-auto" style={{ color: "var(--text-muted)" }} />
-                <div className="text-sm" style={{ color: "var(--text-secondary)" }}>Ready to analyze</div>
-                <div className="text-xs" style={{ color: "var(--text-muted)" }}>Click "Brief Me" to run the 5-agent pipeline</div>
-              </div>
-            )}
+            {/* Right panel */}
+            <div className="lg:col-span-3">
+              {loading && <DashboardSkeleton />}
+              {!loading && result && <BriefingDashboard result={result} />}
+              {!loading && !result && (
+                <div className="card p-8 text-center space-y-2">
+                  <Brain size={28} className="mx-auto" style={{ color: "var(--text-muted)" }} />
+                  <div className="text-sm" style={{ color: "var(--text-secondary)" }}>Ready to analyze</div>
+                  <div className="text-xs" style={{ color: "var(--text-muted)" }}>Click "Brief Me" to run the 5-agent pipeline</div>
+                </div>
+              )}
+            </div>
           </div>
-        </div>
         )}
       </div>
 
@@ -641,13 +635,10 @@ export default function App() {
           <p className="text-xs" style={{ color: "var(--text-muted)" }}>
             ExecutiveAI — Built by{" "}
             <a href="https://www.linkedin.com/in/rahulreddypuchakayala/" target="_blank" rel="noopener noreferrer"
-              style={{ color: "var(--accent-blue)" }}>Rahul Reddy</a>
-            {" "}| AI/ML Engineer at Capital One |{" "}
+              style={{ color: "var(--accent)" }}>Rahul Reddy</a>
+            {" "}| Product Manager at Capital One |{" "}
             <a href="https://github.com/rahulreddyutd" target="_blank" rel="noopener noreferrer"
-              style={{ color: "var(--accent-blue)" }}>GitHub</a>
-          </p>
-          <p className="text-xs mt-1" style={{ color: "var(--text-muted)" }}>
-            Chain-of-Agents pattern (Ch. 7) + Cognitive Loop (Ch. 8) from "30 Agents Every AI Engineer Must Build"
+              style={{ color: "var(--accent)" }}>GitHub</a>
           </p>
         </div>
       </footer>

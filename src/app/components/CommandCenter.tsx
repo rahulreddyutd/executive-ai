@@ -48,18 +48,18 @@ function ApprovalQueue({ items, onDecision }: {
       {pending.length > 0 && (
         <div className="space-y-3">
           <div className="text-xs font-semibold uppercase tracking-wider flex items-center gap-2" style={{ color: "var(--text-secondary)" }}>
-            <span className="w-2 h-2 rounded-full animate-pulse inline-block" style={{ background: "var(--accent-amber)" }} />
+            <span className="w-2 h-2 rounded-full animate-pulse inline-block" style={{ background: "var(--accent)" }} />
             Pending Executive Approval ({pending.length})
           </div>
           {pending.map(item => (
-            <div key={item.id} className="card p-5 space-y-4" style={{ border: "1px solid rgba(245,158,11,0.3)" }}>
+            <div key={item.id} className="card p-5 space-y-4" style={{ border: "1px solid var(--accent-dim)" }}>
               <div className="flex items-start gap-3">
                 <UrgencyDot urgency={item.urgency} />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1 flex-wrap">
                     <span className="text-sm font-bold" style={{ color: "var(--text-primary)" }}>{item.decision}</span>
                     <span className="text-xs px-2 py-0.5 rounded font-semibold"
-                      style={{ background: "rgba(245,158,11,0.12)", color: "var(--accent-amber)", border: "1px solid rgba(245,158,11,0.25)" }}>
+                      style={{ background: "var(--accent-glow)", color: "var(--accent)", border: "1px solid var(--accent-dim)" }}>
                       PENDING APPROVAL
                     </span>
                   </div>
@@ -70,14 +70,14 @@ function ApprovalQueue({ items, onDecision }: {
                   </div>
                 </div>
               </div>
-              <div className="p-3 rounded-lg" style={{ background: "rgba(239,68,68,0.06)", border: "1px solid rgba(239,68,68,0.15)" }}>
-                <div className="text-xs font-semibold mb-1" style={{ color: "var(--accent-red)" }}>IMPACT</div>
+              <div className="p-3 rounded-lg" style={{ background: "rgba(248,113,113,0.06)", border: "1px solid rgba(248,113,113,0.15)" }}>
+                <div className="text-xs font-semibold mb-1" style={{ color: "var(--red)" }}>IMPACT</div>
                 <div className="text-xs leading-relaxed" style={{ color: "var(--text-secondary)" }}>{item.impact}</div>
               </div>
               <div className="text-xs leading-relaxed" style={{ color: "var(--text-secondary)" }}>
                 <strong style={{ color: "var(--text-primary)" }}>Context:</strong> {item.context}
               </div>
-              <div className="p-2 rounded text-xs" style={{ background: "rgba(16,185,129,0.06)", color: "var(--accent-green)", border: "1px solid rgba(16,185,129,0.15)" }}>
+              <div className="p-2 rounded text-xs" style={{ background: "rgba(74,222,128,0.06)", color: "var(--green)", border: "1px solid rgba(74,222,128,0.15)" }}>
                 <strong>Recommendation:</strong> {item.recommendation}
               </div>
               <div>
@@ -90,17 +90,17 @@ function ApprovalQueue({ items, onDecision }: {
               <div className="flex gap-2">
                 <button onClick={() => onDecision(item.id, "APPROVED", notes[item.id] ?? "")}
                   className="flex-1 py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5"
-                  style={{ background: "rgba(16,185,129,0.15)", border: "1px solid rgba(16,185,129,0.3)", color: "#10b981" }}>
+                  style={{ background: "rgba(74,222,128,0.12)", border: "1px solid rgba(74,222,128,0.25)", color: "#4ade80" }}>
                   <ThumbsUp size={12} /> Approve
                 </button>
                 <button onClick={() => onDecision(item.id, "DEFERRED", notes[item.id] ?? "")}
                   className="flex-1 py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5"
-                  style={{ background: "rgba(245,158,11,0.15)", border: "1px solid rgba(245,158,11,0.3)", color: "#f59e0b" }}>
+                  style={{ background: "rgba(251,191,36,0.12)", border: "1px solid rgba(251,191,36,0.25)", color: "#fbbf24" }}>
                   <Pause size={12} /> Defer
                 </button>
                 <button onClick={() => onDecision(item.id, "REJECTED", notes[item.id] ?? "")}
                   className="flex-1 py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5"
-                  style={{ background: "rgba(239,68,68,0.15)", border: "1px solid rgba(239,68,68,0.3)", color: "#ef4444" }}>
+                  style={{ background: "rgba(248,113,113,0.12)", border: "1px solid rgba(248,113,113,0.25)", color: "#f87171" }}>
                   <ThumbsDown size={12} /> Reject
                 </button>
               </div>
@@ -167,11 +167,11 @@ function DecisionMemory({ decisions, onUpdateOutcome }: {
             <strong>Reason:</strong> {d.reason}
           </div>
           <div className="flex items-center gap-2 text-xs">
-            <Target size={11} style={{ color: "var(--accent-blue)" }} />
+            <Target size={11} style={{ color: "var(--accent)" }} />
             <span style={{ color: "var(--text-secondary)" }}><strong>Impact:</strong> {d.impact}</span>
           </div>
           {d.outcomeNote && (
-            <div className="text-xs p-2 rounded" style={{ background: "rgba(59,130,246,0.05)", color: "var(--text-secondary)", border: "1px solid rgba(59,130,246,0.1)" }}>
+            <div className="text-xs p-2 rounded" style={{ background: "var(--accent-glow)", color: "var(--text-secondary)", border: "1px solid var(--accent-dim)" }}>
               <strong>Outcome:</strong> {d.outcomeNote}
             </div>
           )}
@@ -192,7 +192,7 @@ function DecisionMemory({ decisions, onUpdateOutcome }: {
                 style={{ background: "var(--bg-card)", border: "1px solid var(--border)", color: "var(--text-primary)" }} />
               <div className="flex gap-2">
                 <button onClick={() => { onUpdateOutcome(d.id, editOutcome, editNote); setEditing(null); }}
-                  className="flex-1 py-1.5 rounded text-xs font-semibold" style={{ background: "var(--accent-blue)", color: "white" }}>
+                  className="flex-1 py-1.5 rounded text-xs font-semibold" style={{ background: "var(--accent)", color: "var(--bg-primary)" }}>
                   Save Outcome
                 </button>
                 <button onClick={() => setEditing(null)} className="px-3 py-1.5 rounded text-xs" style={{ color: "var(--text-muted)" }}>Cancel</button>
@@ -247,8 +247,8 @@ function ExecutiveTimeline({ snapshots }: { snapshots: WeekSnapshot[] }) {
           >
             <defs>
               <linearGradient id="tGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#3b82f6" stopOpacity="0.2" />
-                <stop offset="100%" stopColor="#3b82f6" stopOpacity="0" />
+                <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.2" />
+                <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
               </linearGradient>
             </defs>
             {[100,80,60].map(v => (
@@ -256,16 +256,16 @@ function ExecutiveTimeline({ snapshots }: { snapshots: WeekSnapshot[] }) {
                 stroke="rgba(255,255,255,0.05)" strokeWidth="0.5" vectorEffect="non-scaling-stroke" />
             ))}
             <polygon points={`${points[0]?.x ?? 0},${chartH} ${polyline} ${points[points.length-1]?.x ?? vbWidth},${chartH}`} fill="url(#tGrad)" />
-            <polyline points={polyline} fill="none" stroke="#3b82f6" strokeWidth="1.5" vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" />
+            <polyline points={polyline} fill="none" stroke="var(--accent)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" />
             {points.map((p, i) => (
-              <circle key={i} cx={p.x} cy={p.y} r="2.5" fill="#0f1729" stroke="#3b82f6" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+              <circle key={i} cx={p.x} cy={p.y} r="2.5" fill="#0f1729" stroke="var(--accent)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
             ))}
           </svg>
           <div className="absolute bottom-0 left-0 right-0 flex" style={{ paddingTop: `${chartH + 6}px` }}>
             {snapshots.map((s, i) => (
               <div key={i} className="text-center flex-1">
                 <div className="text-xs" style={{ color: "var(--text-muted)", fontSize: "10px" }}>{s.week.split("-")[0].trim()}</div>
-                <div className="font-bold mono text-xs" style={{ color: s.deliveryConfidence >= 80 ? "var(--accent-green)" : s.deliveryConfidence >= 65 ? "var(--accent-amber)" : "var(--accent-red)" }}>
+                <div className="font-bold mono text-xs" style={{ color: s.deliveryConfidence >= 80 ? "var(--green)" : s.deliveryConfidence >= 65 ? "var(--amber)" : "var(--red)" }}>
                   {s.deliveryConfidence}%
                 </div>
               </div>
@@ -296,13 +296,13 @@ function ExecutiveTimeline({ snapshots }: { snapshots: WeekSnapshot[] }) {
                 <div className="flex items-center gap-2 flex-shrink-0">
                   {delta !== 0 && (
                     <span className="text-xs font-semibold mono flex items-center gap-0.5"
-                      style={{ color: delta > 0 ? "var(--accent-green)" : "var(--accent-red)" }}>
+                      style={{ color: delta > 0 ? "var(--green)" : "var(--red)" }}>
                       {delta > 0 ? <TrendingUp size={11} /> : <TrendingDown size={11} />}
                       {delta > 0 ? "+" : ""}{delta}pp
                     </span>
                   )}
                   <span className="text-xl font-bold mono"
-                    style={{ color: s.deliveryConfidence >= 80 ? "var(--accent-green)" : s.deliveryConfidence >= 65 ? "var(--accent-amber)" : "var(--accent-red)" }}>
+                    style={{ color: s.deliveryConfidence >= 80 ? "var(--green)" : s.deliveryConfidence >= 65 ? "var(--amber)" : "var(--red)" }}>
                     {s.deliveryConfidence}%
                   </span>
                 </div>
